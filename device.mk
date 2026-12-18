@@ -5,7 +5,17 @@ PRODUCT_AAPT_PREF_CONFIG := hdpi
 
 # Common MT8163 tree (Fire HD 8 2016 base), with the board-specific files
 # taken from this tree (see BoardConfig.mk: MT8163_* variables)
+MT8163_NO_AMONET := true
 $(call inherit-product, device/amazon/mt8163-common/mt8163.mk)
+
+# Recovery (no amonet scripts)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/root/init.recovery.mt8163.rc:recovery/root/init.recovery.mt8163.rc
+
+# Bring-up: authorize a development host for adb (path from the environment)
+ifneq ($(A3A40_ADB_KEYS),)
+PRODUCT_ADB_KEYS := $(A3A40_ADB_KEYS)
+endif
 
 # Screen: 1200x1920 panel, used in landscape by default
 TARGET_SCREEN_WIDTH := 1200
@@ -14,3 +24,7 @@ TARGET_SCREEN_HEIGHT := 1920
 # Touchscreen (Elan eKTH3260, input device "elan-touchscreen")
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/elan-touchscreen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/elan-touchscreen.idc
+
+# Bring-up: adb on from the first boot (with the host key of PRODUCT_ADB_KEYS)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.usb.config=mtp,adb
