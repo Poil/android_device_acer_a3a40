@@ -6,6 +6,11 @@ PRODUCT_AAPT_PREF_CONFIG := hdpi
 # Common MT8163 tree (Fire HD 8 2016 base), with the board-specific files
 # taken from this tree (see BoardConfig.mk: MT8163_* variables)
 MT8163_NO_AMONET := true
+
+# Audio policy with a 48 kHz-only capture profile; listed before the common
+# tree so this copy wins over the common one
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml
 $(call inherit-product, device/amazon/mt8163-common/mt8163.mk)
 
 # Recovery (no amonet scripts)
@@ -32,3 +37,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 # Bluetooth address from the Acer nvram partition
 PRODUCT_PACKAGES += \
     bt_addr_nvram.sh
+
+# Optional Google apps (MindTheGapps, vendor/gapps, not part of this tree):
+# build with WITH_GAPPS=true
+ifeq ($(WITH_GAPPS),true)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
+endif
