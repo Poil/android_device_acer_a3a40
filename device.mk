@@ -17,6 +17,16 @@ $(call inherit-product, device/amazon/mt8163-common/mt8163.mk)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt8163.rc:recovery/root/init.recovery.mt8163.rc
 
+# Recovery init, recovery and adbd link against these, but nothing installed
+# them in the recovery ramdisk: init then failed to link and the kernel panicked
+PRODUCT_PACKAGES += \
+    libcap.recovery \
+    libcrypto_utils.recovery \
+    libminijail.recovery \
+    libpcre2.recovery \
+    libpng.recovery \
+    libtinyxml2.recovery
+
 # Bring-up: authorize a development host for adb (path from the environment)
 ifneq ($(A3A40_ADB_KEYS),)
 PRODUCT_ADB_KEYS := $(A3A40_ADB_KEYS)
