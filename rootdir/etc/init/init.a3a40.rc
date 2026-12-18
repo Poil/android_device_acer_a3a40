@@ -1,0 +1,10 @@
+service bt_addr_nvram /vendor/bin/bt_addr_nvram.sh
+    class late_start
+    user root
+    group bluetooth system
+    oneshot
+    disabled
+
+on post-fs-data
+    start bt_addr_nvram
+

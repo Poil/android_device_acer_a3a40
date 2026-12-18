@@ -1,2 +1,3 @@
 # Acer A3-A40
 ro.sf.lcd_density=240
+ro.bt.bdaddr_path=/data/vendor/bluedroid/macbt

@@ -28,3 +28,7 @@ PRODUCT_COPY_FILES += \
 # Bring-up: adb on from the first boot (with the host key of PRODUCT_ADB_KEYS)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.sys.usb.config=mtp,adb
+
+# Bluetooth address from the Acer nvram partition
+PRODUCT_PACKAGES += \
+    bt_addr_nvram.sh

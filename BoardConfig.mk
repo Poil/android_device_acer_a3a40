@@ -24,3 +24,7 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
+
+# Touchscreen: LineageOS uses the panel in its 1920x1200 landscape frame
+# (rotation 0), so the Elan axes are swapped and not inverted
+BOARD_KERNEL_CMDLINE += elan_a3a40.swap_xy=1 elan_a3a40.invert_x=0 elan_a3a40.invert_y=0
