@@ -37,9 +37,19 @@ PRODUCT_PACKAGES += \
     libshim_log.recovery \
     libshim_pthread.recovery
 
-# Bring-up: authorize a development host for adb (path from the environment)
+# Development builds: authorize a host for adb (path from the environment)
+# and turn adb on from the first boot. Public builds leave both out: adb is
+# off until the user enables it, and asks before trusting a computer.
 ifneq ($(A3A40_ADB_KEYS),)
 PRODUCT_ADB_KEYS := $(A3A40_ADB_KEYS)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    persist.sys.usb.config=mtp,adb
+endif
+
+# Public builds: sign with private release keys (directory from the
+# environment, holding releasekey, platform, shared, media and networkstack)
+ifneq ($(A3A40_RELEASE_KEYS),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := $(A3A40_RELEASE_KEYS)/releasekey
 endif
 
 # Screen: 1200x1920 panel, used in landscape by default
@@ -49,10 +59,6 @@ TARGET_SCREEN_HEIGHT := 1920
 # Touchscreen (Elan eKTH3260, input device "elan-touchscreen")
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/elan-touchscreen.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/elan-touchscreen.idc
-
-# Bring-up: adb on from the first boot (with the host key of PRODUCT_ADB_KEYS)
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    persist.sys.usb.config=mtp,adb
 
 # Bluetooth address from the Acer nvram partition
 PRODUCT_PACKAGES += \
