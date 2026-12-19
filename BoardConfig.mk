@@ -25,6 +25,11 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
 
-# Touchscreen: LineageOS uses the panel in its 1920x1200 landscape frame
-# (rotation 0), so the Elan axes are swapped and not inverted
-BOARD_KERNEL_CMDLINE += elan_a3a40.swap_xy=1 elan_a3a40.invert_x=0 elan_a3a40.invert_y=0
+# Touchscreen: the Elan axes for the 1920x1200 landscape frame are the
+# driver defaults. LK keeps only about the first 100 characters of the boot
+# image command line, so parameters added here would never reach the kernel.
+
+# Device tree (tags) at 0x4e000000 as in the stock Acer images, the layout the
+# working recovery was tested with (the common tree puts it at 0x48000000)
+BOARD_MKBOOTIMG_ARGS := $(subst --tags_offset $(BOARD_KERNEL_TAGS_OFFSET),--tags_offset 0x0df88000,$(BOARD_MKBOOTIMG_ARGS))
+BOARD_KERNEL_TAGS_OFFSET := 0x0df88000

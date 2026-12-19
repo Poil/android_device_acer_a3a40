@@ -1,5 +1,9 @@
 on init
     setprop sys.usb.ffs.aio_compat 1
+    # As in init.mt8163.usb.rc: the MTK android_usb gadget needs blocking
+    # FunctionFS I/O, otherwise adbd enumerates but stays offline
+    setprop persist.adb.nonblocking_ffs 0
+    setprop ro.adb.nonblocking_ffs 0
 
 on fs
     symlink /dev/block/platform/soc/11230000.mmc /dev/block/bootdevice

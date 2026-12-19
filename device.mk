@@ -27,6 +27,16 @@ PRODUCT_PACKAGES += \
     libpng.recovery \
     libtinyxml2.recovery
 
+# The linker shims of the common tree (TARGET_LD_SHIM_LIBS) also apply in
+# recovery: loading libc, liblog, libbase or libcutils pulls in its shim, and
+# without them every recovery binary, init included, failed with
+# "CANNOT LINK EXECUTABLE" (init exited with code 1, kernel panic)
+PRODUCT_PACKAGES += \
+    libshim_atomic.recovery \
+    libshim_base.recovery \
+    libshim_log.recovery \
+    libshim_pthread.recovery
+
 # Bring-up: authorize a development host for adb (path from the environment)
 ifneq ($(A3A40_ADB_KEYS),)
 PRODUCT_ADB_KEYS := $(A3A40_ADB_KEYS)
