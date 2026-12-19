@@ -8,7 +8,3 @@ on init
 on fs
     symlink /dev/block/platform/soc/11230000.mmc /dev/block/bootdevice
     symlink /dev/block/platform/soc/11230000.mmc /dev/block/platform/mtk-msdc.0
-
-# Bring-up: adb in recovery from the start
-on boot
-    setprop sys.usb.config adb
